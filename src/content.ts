@@ -1,3 +1,5 @@
+const MEDIA = import.meta.env.BASE_URL + 'media/'
+
 export type SystemId = 'battery' | 'drive' | 'optics'
 export const systems = {
   battery: {
@@ -5,7 +7,7 @@ export const systems = {
     short: 'Explore the battery pack',
     description: 'A traction battery stores electrical energy and supplies it to the drive system. In this concept, it sits low beneath the cabin.',
     benefit: 'A low, flat package leaves the cabin above it open.',
-    image: '/media/battery-blue.png', anchor: { x: 64, y: 72 },
+    image: MEDIA + 'battery-blue.png', anchor: { x: 64, y: 72 },
     points: [
       { label: 'Cell modules', text: 'Cells grouped into modules store the energy.', x: 31, y: 42 },
       { label: 'High-voltage connection', text: 'Orange connections mark the high-voltage electrical path in this illustration.', x: 27, y: 55 },
