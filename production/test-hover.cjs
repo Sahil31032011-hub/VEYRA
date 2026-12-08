@@ -27,7 +27,8 @@ class Video {
   end() { this.onended?.() }
 }
 const exportsObject = {}
-const code = ts.transpileModule(fs.readFileSync('src/HoverVideo.tsx', 'utf8'), {
+const source = fs.readFileSync('src/HoverVideo.tsx', 'utf8').replaceAll('import.meta.env.BASE_URL', "''')
+const code = ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText
 vm.runInNewContext(code, {
