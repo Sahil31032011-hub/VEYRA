@@ -4,8 +4,8 @@ const MEDIA = import.meta.env.BASE_URL + 'media/'
 type Preview = 'drive' | 'battery'
 type Mode = 'overview' | 'entering' | 'detail' | 'returning'
 const sources: Record<Preview, [string, string]> = {
-  drive: [MEDIA + 'hood-hover-forward.mp4', '/media/hood-hover-reverse.mp4'],
-  battery: ['/media/battery-hover-forward.mp4', '/media/battery-hover-reverse.mp4'],
+  drive: [MEDIA + 'hood-hover-forward.mp4', MEDIA + 'hood-hover-reverse.mp4'],
+  battery: [MEDIA + 'battery-hover-forward.mp4', MEDIA + 'battery-hover-reverse.mp4'],
 }
 
 // Complete each short clip before changing direction. The supplied reverse clips
