@@ -1,5 +1,7 @@
+const MEDIA = import.meta.env.BASE_URL + 'media/'
+
 export type AppearanceMode = 'paint' | 'wheels'
-export const baseExterior = '/media/exterior-polished.png'
+export const baseExterior = MEDIA + 'exterior-polished.png'
 export type AppearanceOption = { id: string; label: string; image: string; color?: string }
 export const appearanceOptions: Record<AppearanceMode, AppearanceOption[]> = {
   paint: [
