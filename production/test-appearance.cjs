@@ -17,7 +17,8 @@ const react = {
 }
 function compile(file, customRequire) {
   const exports = {}
-  const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: {
+  const source = fs.readFileSync(file, 'utf8').replaceAll('import.meta.env.BASE_URL', '""')
+  const code = ts.transpileModule(source, { compilerOptions: {
     target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX,
   } }).outputText
   vm.runInNewContext(code, { exports, require: customRequire, window: { setTimeout: fn => { timers.push(fn); return timers.length } },
