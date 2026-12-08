@@ -158,3 +158,5 @@ export default function HoverVideo({ desired, mode, reduced, onNeutral }: {
   useEffect(() => { reconcile.current() }, [desired, mode, reduced])
   return <canvas ref={canvas} className="hover-video" aria-hidden="true" />
 }
+
+// Media URLs are prefixed with Vite's deployment base for GitHub Pages.
